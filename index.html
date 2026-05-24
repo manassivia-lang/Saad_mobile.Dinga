@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zain Mobile Center - EasyPaisa & JazzCash Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d47a1;
+            --secondary: #1976d2;
+            --accent: #ffc107;
+            --easypaisa: #00a651;
+            --jazzcash: #ed1c24;
+            --text: #263238;
+            --light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: var(--light);
+            line-height: 1.6;
+        }
+
+        .top-bar {
+            background: var(--primary);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            font-size: 11px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .call-btn {
+            background: #25D366;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 50px 5% 60px;
+            text-align: center;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 350px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 4px solid rgba(255,255,255,0.2);
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.95;
+            max-width: 500px;
+            margin: 0 auto 25px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .section {
+            padding: 50px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 28px;
+        }
+
+        .service-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+        }
+        a {
+            color: black;
+        }
+        .financial-services {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .finance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .finance-card {
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .finance-card img {
+            width: 80px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .easypaisa-card {
+            background: #f0fbf4;
+            border: 2px solid var(--easypaisa);
+        }
+
+        .jazzcash-card {
+            background: #fff5f5;
+            border: 2px solid var(--jazzcash);
+        }
+
+        .finance-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .easypaisa-card h3 { color: var(--easypaisa); }
+        .jazzcash-card h3 { color: var(--jazzcash); }
+
+        .finance-card ul {
+            list-style: none;
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .finance-card li {
+            padding: 6px 0;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .finance-card li:before {
+            content: "✓";
+            margin-right: 8px;
+            font-weight: 700;
+        }
+
+        .easypaisa-card li:before { color: var(--easypaisa); }
+        .jazzcash-card li:before { color: var(--jazzcash); }
+
+        .contact {
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .contact-item h4 {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-item p {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #aaa;
+            text-align: center;
+            padding: 25px 5%;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h2 { font-size: 26px; }
+            .navbar { padding: 12px 5%; }
+            .logo-text h1 { font-size: 18px; }
+            .services { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        Trusted Mobile Shop Since 2018 | Authorized Retailer
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div class="logo-text">
+                <h1>Saad Mobile Dinga</h1>
+                <span>Mobile & Financial Services</span>
+            </div>
+        </div>
+       
+    </nav>
+
+    <section class="hero">
+        <img src="IMG_2156.jpeg" class="hero-img" alt="Mobile Shop">
+        <h2>Your One-Stop Mobile Solution</h2>
+        <p>Latest smartphones, quick repairs, accessories + instant EasyPaisa & JazzCash services under one roof</p>
+        <div class="hero-buttons">
+            <a href="https://wa.me/923006221076" class="btn btn-white">WhatsApp Us</a>
+            <a href="#services" class="btn btn-outline">View Services</a>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <p>Everything you need for your mobile</p>
+        </div>
+        <div class="services">
+            <div class="service-card">
+                <div class="service-icon" style="background: #e3f2fd;">📱</div>
+                <a href="All comp Mobiles.html">All Mobiles</a>
+                <p>Samsung, Infinix, Vivo, OPPO, Tecno</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon" style="background: #f3e5f5;">🔧</div>
+                <a href="repairing.html">Repairng</a>
+                <p>Screen, battery, software fixes</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon" style="background: #e8f5e9;">🎧</div>
+                <a href="accessories.html">Accessories</a>
+                <p>Covers, chargers, headphones , front-protectors</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon" style="background: #fff3e0;">📶</div>
+                <a href="Load&Packages.html">Load&Packages</a>
+                <p>All networks, internet bundles</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="financial-services">
+            <div class="section-title">
+                <h2>Financial Services</h2>
+                <p>Instant money transfer & bill payments</p>
+            </div>
+            <div class="finance-grid">
+                <div class="finance-card easypaisa-card">
+                    <img src="IMG_2155.png" alt="EasyPaisa">
+                    <h3>EasyPaisa</h3>
+                    <ul>
+                        <li>Money Transfer</li>
+                        <li>Mobile Load & Packages</li>
+                        <li>Bill Payments</li>
+                        <li>Cash In / Cash Out</li>
+                        <li>Account Opening</li>
+                    </ul>
+                </div>
+                <div class="finance-card jazzcash-card">
+                    <img src="IMG_2154.png" alt="JazzCash">
+                    <h3>JazzCash</h3>
+                    <ul>
+                        <li>Send & Receive Money</li>
+                        <li>QR Payments</li>
+                        <li>Utility Bills</li>
+                        <li>Mobile Top-up</li>
+                        <li>Cash Deposit/Withdraw</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="contact">
+            <h2 style="font-size: 26px; margin-bottom: 10px;">Visit Our Shop Today</h2>
+            <p style="opacity: 0.9;">Fast service, genuine products, trusted since 2018</p>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h4>Call / WhatsApp</h4>
+                    <p>0300-6221076</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Shop Timing</h4>
+                    <p>9:30 AM - 8 PM</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Address</h4>
+                    <p>Main Bazaar Road.Dinga Gujrat</p>
+                </div>
+            </div>
+            <a href="https://wa.me/923006221076" class="btn btn-white">Message on WhatsApp</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Saad Mobiles. All rights reserved.</p>
+        <p>Authorized EasyPaisa & JazzCash Retailer</p>
+    </footer>
+</body>
+</html>
